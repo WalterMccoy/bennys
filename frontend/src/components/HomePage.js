@@ -212,95 +212,69 @@ const HomePage = () => {
         <div className="container mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold neon-glow mb-4">Contact</h2>
-            <p className="text-xl text-gray-400">Prêt à transformer votre véhicule ?</p>
+            <p className="text-xl text-gray-400">Rejoignez notre communauté custom</p>
           </div>
           
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Contact Form */}
-            <Card className="bg-gray-900/50 border-gray-700">
-              <CardContent className="p-8">
-                <form onSubmit={handleContactSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div className="input-group">
-                      <input
-                        type="text"
-                        placeholder="Votre nom"
-                        value={contactForm.name}
-                        onChange={(e) => setContactForm({...contactForm, name: e.target.value})}
-                        className="w-full bg-black/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:border-red-500 focus:ring-2 focus:ring-red-500/20 transition-all duration-300"
-                        required
-                      />
+          <div className="max-w-4xl mx-auto">
+            <div className="grid lg:grid-cols-2 gap-12">
+              {/* Intranet Button */}
+              <div className="flex items-center justify-center">
+                <Card className="bg-gray-900/50 border-gray-700 w-full">
+                  <CardContent className="p-12 text-center">
+                    <div className="space-y-6">
+                      <div className="w-24 h-24 mx-auto bg-gradient-to-br from-red-500 to-red-700 rounded-full flex items-center justify-center shadow-2xl shadow-red-500/30">
+                        <span className="text-white font-bold text-4xl">B</span>
+                      </div>
+                      <h3 className="text-2xl font-bold text-red-400">Accès Intranet</h3>
+                      <p className="text-gray-300 leading-relaxed">
+                        Rejoignez notre communauté Discord pour accéder aux services exclusifs, 
+                        discussions techniques et projets custom en temps réel.
+                      </p>
+                      <Button 
+                        className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-xl px-8 py-4 shadow-2xl shadow-red-500/40 hover:shadow-red-500/60 transition-all duration-300 hover:scale-105"
+                        onClick={() => window.open('https://discord.gg/bennys-custom', '_blank')}
+                      >
+                        <span className="mr-3">🔗</span>
+                        Accéder à l'Intranet
+                      </Button>
                     </div>
-                    <div className="input-group">
-                      <input
-                        type="email"
-                        placeholder="Votre email"
-                        value={contactForm.email}
-                        onChange={(e) => setContactForm({...contactForm, email: e.target.value})}
-                        className="w-full bg-black/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:border-red-500 focus:ring-2 focus:ring-red-500/20 transition-all duration-300"
-                        required
-                      />
-                    </div>
-                  </div>
-                  <div className="input-group">
-                    <input
-                      type="tel"
-                      placeholder="Votre téléphone"
-                      value={contactForm.phone}
-                      onChange={(e) => setContactForm({...contactForm, phone: e.target.value})}
-                      className="w-full bg-black/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:border-red-500 focus:ring-2 focus:ring-red-500/20 transition-all duration-300"
-                    />
-                  </div>
-                  <div className="input-group">
-                    <textarea
-                      placeholder="Décrivez votre projet custom..."
-                      rows={5}
-                      value={contactForm.message}
-                      onChange={(e) => setContactForm({...contactForm, message: e.target.value})}
-                      className="w-full bg-black/50 border border-gray-600 rounded-lg px-4 py-3 text-white focus:border-red-500 focus:ring-2 focus:ring-red-500/20 transition-all duration-300 resize-none"
-                      required
-                    />
-                  </div>
-                  <Button type="submit" className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-xl py-4 shadow-lg shadow-red-500/30 hover:shadow-red-500/50 transition-all duration-300 hover:scale-105">
-                    <Mail className="w-5 h-5 mr-3" />
-                    Envoyer le Message
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
+                  </CardContent>
+                </Card>
+              </div>
 
-            {/* Contact Info */}
-            <div className="space-y-8">
-              <Card className="bg-gray-900/50 border-gray-700">
-                <CardContent className="p-6">
-                  <h3 className="text-2xl font-bold text-red-400 mb-4">Informations</h3>
-                  <div className="space-y-4">
-                    <div className="flex items-center space-x-3">
-                      <MapPin className="w-5 h-5 text-red-400" />
-                      <span className="text-gray-300">123 Rue du Tuning, 75020 Paris</span>
+              {/* Contact Info */}
+              <div className="space-y-8">
+                <Card className="bg-gray-900/50 border-gray-700">
+                  <CardContent className="p-6">
+                    <h3 className="text-2xl font-bold text-red-400 mb-4">Informations</h3>
+                    <div className="space-y-4">
+                      <div className="flex items-center space-x-3">
+                        <MapPin className="w-5 h-5 text-red-400" />
+                        <span className="text-gray-300">123 Rue du Tuning, 75020 Paris</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Phone className="w-5 h-5 text-red-400" />
+                        <span className="text-gray-300">01 23 45 67 89</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Mail className="w-5 h-5 text-red-400" />
+                        <span className="text-gray-300">contact@bennyscustom.fr</span>
+                      </div>
                     </div>
-                    <div className="flex items-center space-x-3">
-                      <Phone className="w-5 h-5 text-red-400" />
-                      <span className="text-gray-300">01 23 45 67 89</span>
+                  </CardContent>
+                </Card>
+                
+                <Card className="bg-gray-900/50 border-gray-700">
+                  <CardContent className="p-6">
+                    <h3 className="text-2xl font-bold text-blue-400 mb-4">Horaires</h3>
+                    <div className="space-y-2 text-gray-300">
+                      <p className="text-lg font-semibold text-green-400">Ouvert tous les jours</p>
+                      <p>Lundi - Dimanche: 8h - 20h</p>
+                      <p className="text-sm text-gray-400 italic">Service 24h/7j pour les urgences</p>
                     </div>
-                    <div className="flex items-center space-x-3">
-                      <Mail className="w-5 h-5 text-red-400" />
-                      <span className="text-gray-300">contact@bennyscustom.fr</span>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-              
-              <Card className="bg-gray-900/50 border-gray-700">
-                <CardContent className="p-6">
-                  <h3 className="text-2xl font-bold text-blue-400 mb-4">Horaires</h3>
-                  <div className="space-y-2 text-gray-300">
-                    <p>Lundi - Vendredi: 8h - 18h</p>
-                    <p>Samedi: 9h - 16h</p>
-                    <p className="text-red-400">Dimanche: Fermé</p>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              </div>
             </div>
           </div>
         </div>
