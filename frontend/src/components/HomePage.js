@@ -2,39 +2,18 @@ import React, { useState, useEffect } from 'react';
 import { Button } from './ui/button';
 import { Card, CardContent } from './ui/card';
 import { Badge } from './ui/badge';
-import { Wrench, Droplets, Flame, Star, MapPin, Phone, Mail, Calendar } from 'lucide-react';
+import { Wrench, Droplets, Flame, MapPin, Phone, Mail, Calendar } from 'lucide-react';
 import { mockData } from '../data/mock';
 import ParticleEffect from './ParticleEffect';
-import { useToast } from '../hooks/use-toast';
 
 const HomePage = () => {
   const [garageOpen, setGarageOpen] = useState(false);
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
-  const [contactForm, setContactForm] = useState({ name: '', email: '', phone: '', message: '' });
-  const { toast } = useToast();
 
   useEffect(() => {
     // Auto-open garage door after 1 second
     const timer = setTimeout(() => setGarageOpen(true), 1000);
     return () => clearTimeout(timer);
   }, []);
-
-  useEffect(() => {
-    // Auto-rotate testimonials
-    const interval = setInterval(() => {
-      setCurrentTestimonial((prev) => (prev + 1) % mockData.testimonials.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const handleContactSubmit = (e) => {
-    e.preventDefault();
-    toast({
-      title: "Message envoyé !",
-      description: "Nous vous contacterons rapidement pour votre projet custom.",
-    });
-    setContactForm({ name: '', email: '', phone: '', message: '' });
-  };
 
   return (
     <div className="min-h-screen bg-black text-white overflow-x-hidden">
