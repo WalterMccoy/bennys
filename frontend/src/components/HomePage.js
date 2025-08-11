@@ -54,7 +54,7 @@ const HomePage = () => {
           </div>
           
           <div className="hidden md:flex space-x-8">
-            {['Accueil', 'Services', 'Galerie', 'Contact'].map((item) => (
+            {['Accueil', 'Services', 'Contact'].map((item) => (
               <a key={item} href={`#${item.toLowerCase()}`} 
                  className="text-gray-300 hover:text-red-400 transition-all duration-300 hover:drop-shadow-lg hover:shadow-red-400/50">
                 {item}
